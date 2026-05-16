@@ -1,4 +1,4 @@
-package jb.edu.uce.app;
+package ec.edu.uce.app;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -13,7 +13,9 @@ public class Main {
 
         @Override
         public int run(String... args) {
+
             System.out.println("Conexion a base de datos");
+
             return 0;
         }
     }
