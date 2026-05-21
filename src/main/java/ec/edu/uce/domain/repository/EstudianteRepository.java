@@ -7,5 +7,6 @@ public interface  EstudianteRepository {
     public void crear(Estudiante estudiante);
     public Estudiante seleccionarPorId(Integer id);
     public void actualizar(Estudiante estudiante);
-    public void eliminar(Integer id);
+    public void eliminar(Integer id);   
+
 }
