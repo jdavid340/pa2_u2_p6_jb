@@ -1,15 +1,13 @@
 package ec.edu.uce.app;
 
-import java.time.LocalDate;
-
-import ec.edu.uce.application.service.EstudianteService;
-import ec.edu.uce.domain.model.Estudiante;
+import ec.edu.uce.application.service.ProfesorSevice;
+import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import jakarta.inject.Inject;
 
-
 public class Main {
+
     public static void main(String[] args) throws Exception {
         Quarkus.run(App.class, args);
     }
@@ -17,34 +15,36 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
+        private ProfesorSevice profesorService;
 
-            Estudiante e1=new Estudiante();
-            
         @Override
         public int run(String... args) {
 
-            e1.setNombre("David");
-            e1.setFechaNacimiento(LocalDate.of(2000, 2, 24));
-            e1.setApellido("Silva");
-            e1.setGenero("M");
-            System.out.println("Conexion a base de datos");
+            Profesor p1 = new Profesor();
 
-          //  estudianteService.guardar(e1);
+            p1.setNombre("Carlos");
+            p1.setApellido("Mendoza");
+            p1.setEmail("carlos.mendoza@uce.edu.ec");
+            p1.setTelefono("0999999999");
+            p1.setSalario(1200.50);
 
+            System.out.println("Conexión a base de datos");
 
-            Estudiante estudianteBuscado =estudianteService.buscarPorId(1);
-            System.out.println(estudianteBuscado.getNombre());
-            System.out.println(estudianteBuscado.getApellido());
-            estudianteBuscado.setNombre("David Actualizado");
-         //   estudianteService.actualizar(estudianteBuscado);
+            profesorService.guardar(p1);
+         
+            Profesor profesorBuscado = profesorService.buscarPorId(1);
 
-            estudianteService.eliminar( 3);
+            System.out.println(profesorBuscado.getNombre());
+            System.out.println(profesorBuscado.getApellido());
 
-                        
+            profesorBuscado.setNombre("Carlos Actualizado");
+
+            profesorService.actualizar(profesorBuscado);
+        
+          //  profesorService.eliminar(2);
+
             return 0;
         }
+
     }
-
 }
-
