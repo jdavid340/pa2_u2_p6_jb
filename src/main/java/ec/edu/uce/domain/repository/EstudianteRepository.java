@@ -1,12 +1,22 @@
 package ec.edu.uce.domain.repository;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Estudiante;
 
-public interface  EstudianteRepository {
+public interface EstudianteRepository {
 
-    public void crear(Estudiante estudiante);
-    public Estudiante seleccionarPorId(Integer id);
-    public void actualizar(Estudiante estudiante);
-    public void eliminar(Integer id);   
+    void crear(Estudiante estudiante);
 
+    Estudiante seleccionarPorId(Integer id);
+
+    void actualizar(Estudiante estudiante);
+
+    void eliminar(Integer id);
+
+    List<Estudiante> seleccionarTodos();
+
+    List<Estudiante> buscarNombre(String nombre);
+
+    Estudiante seleccionarPorCedula(String cedula);
 }

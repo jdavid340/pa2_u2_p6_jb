@@ -28,20 +28,20 @@ public class Main {
             e1.setFechaNacimiento(LocalDate.of(2000, 2, 24));
             e1.setApellido("Silva");
             e1.setGenero("M");
+            e1.setCedula("1122334455");
             System.out.println("Conexion a base de datos");
 
-          //  estudianteService.guardar(e1);
+            estudianteService.guardar(e1);
+        
 
-
-            Estudiante estudianteBuscado =estudianteService.buscarPorId(1);
+            Estudiante estudianteBuscado =estudianteService.buscarPorId(7);
             System.out.println(estudianteBuscado.getNombre());
             System.out.println(estudianteBuscado.getApellido());
-            estudianteBuscado.setNombre("David Actualizado");
-         //   estudianteService.actualizar(estudianteBuscado);
+            estudianteBuscado.setNombre("Josue");
+            estudianteService.actualizar(estudianteBuscado);
 
-            estudianteService.eliminar( 3);
-
-                        
+            //estudianteService.consultarPorNombre("David").forEach(System.out::println);
+            System.out.println(estudianteService.consultarPorCedula("1122334455")); 
             return 0;
         }
     }

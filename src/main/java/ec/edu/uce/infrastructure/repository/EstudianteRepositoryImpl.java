@@ -1,10 +1,13 @@
 package ec.edu.uce.infrastructure.repository;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -34,6 +37,29 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         Estudiante estudiante = this.em.find(Estudiante.class, id);
         this.em.remove(estudiante);
 
+    }
+
+    @Override
+    public List<Estudiante> seleccionarTodos() {
+        TypedQuery<Estudiante> query = em.createQuery("SELECT e FROM Estudiante e", Estudiante.class);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> buscarNombre(String nombre) {
+        TypedQuery<Estudiante> query = em.createQuery("SELECT e FROM Estudiante e WHERE e.nombre=:nombre",
+                Estudiante.class);
+        query.setParameter("nombre", nombre);
+        return query.getResultList();
+    }
+
+    @Override
+    public Estudiante seleccionarPorCedula(String cedula) {
+        TypedQuery<Estudiante> query= em.createQuery("SELECT e FROM Estudiante e WHERE cedula=:cedula", Estudiante.class);
+        query.setParameter("cedula", cedula);
+        //return query.getSingleResult();
+        //return query.getResultList().get(0);
+       return query.getResultList().getFirst();
     }
 
 }
