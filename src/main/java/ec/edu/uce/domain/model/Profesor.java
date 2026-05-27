@@ -84,4 +84,18 @@ public class Profesor {
         this.salario = salario;
     }
 
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Profesor{");
+        sb.append("id=").append(id);
+        sb.append(", nombre=").append(nombre);
+        sb.append(", apellido=").append(apellido);
+        sb.append(", email=").append(email);
+        sb.append(", telefono=").append(telefono);
+        sb.append(", salario=").append(salario);
+        sb.append('}');
+        return sb.toString();
+    }
+
 }

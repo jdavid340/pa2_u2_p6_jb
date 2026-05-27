@@ -1,5 +1,7 @@
 package ec.edu.uce.domain.repository;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Profesor;
 
 public interface ProfesorRepository {
@@ -11,4 +13,10 @@ public interface ProfesorRepository {
     public void actualizar(Profesor estudiante);
 
     public void eliminar(Integer id);
+
+    public List<Profesor> profesoresConSalarioMayor(double valor);
+
+    public List<Profesor> buscarPorInicialApellido(String letra);
+
+    public double totalPagoSalario();
 }
