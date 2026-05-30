@@ -84,12 +84,20 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         TypedQuery<Estudiante> query = this.em.createNamedQuery("Estudiante.buscarPorRangoFecha", Estudiante.class);
         query.setParameter("inicio", fechaInicio);
         query.setParameter("fin", fechaFin);
-        return query.getResultList();    }
+        return query.getResultList();
+    }
 
     @Override
     public Long contarEstudiantes() {
         TypedQuery<Long> query = this.em.createNamedQuery("Estudiante.contar", Long.class);
         return query.getSingleResult();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Estudiante> seleccionarTodosNative() {
+        return this.em.createNativeQuery("SELECT * FROM estudiante", Estudiante.class)
+            .getResultList();
     }
 
 }
