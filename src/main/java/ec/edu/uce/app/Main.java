@@ -24,24 +24,12 @@ public class Main {
         @Override
         public int run(String... args) {
 
-            e1.setNombre("David");
-            e1.setFechaNacimiento(LocalDate.of(2000, 2, 24));
-            e1.setApellido("Silva");
-            e1.setGenero("M");
-            e1.setCedula("1122334455");
-            System.out.println("Conexion a base de datos");
+            LocalDate inicio= LocalDate.of(2000, 03, 01);
+            LocalDate fin= LocalDate.of(2000, 06, 01);
+            estudianteService.buscarPorRangoFechas(inicio, fin).forEach(System.out::println);
+            
+            System.out.println("El número total de estudiantes son: "+estudianteService.contarEstudiantes());
 
-            estudianteService.guardar(e1);
-        
-
-            Estudiante estudianteBuscado =estudianteService.buscarPorId(7);
-            System.out.println(estudianteBuscado.getNombre());
-            System.out.println(estudianteBuscado.getApellido());
-            estudianteBuscado.setNombre("Josue");
-            estudianteService.actualizar(estudianteBuscado);
-
-            //estudianteService.consultarPorNombre("David").forEach(System.out::println);
-            System.out.println(estudianteService.consultarPorCedula("1122334455")); 
             return 0;
         }
     }

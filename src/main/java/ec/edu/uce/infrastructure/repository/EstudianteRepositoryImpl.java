@@ -1,5 +1,6 @@
 package ec.edu.uce.infrastructure.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Estudiante;
@@ -7,6 +8,7 @@ import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
@@ -55,11 +57,39 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
 
     @Override
     public Estudiante seleccionarPorCedula(String cedula) {
-        TypedQuery<Estudiante> query= em.createQuery("SELECT e FROM Estudiante e WHERE cedula=:cedula", Estudiante.class);
+        TypedQuery<Estudiante> query = em.createQuery("SELECT e FROM Estudiante e WHERE cedula=:cedula",
+                Estudiante.class);
         query.setParameter("cedula", cedula);
-        //return query.getSingleResult();
-        //return query.getResultList().get(0);
-       return query.getResultList().getFirst();
+        // return query.getSingleResult();
+        // return query.getResultList().get(0);
+        return query.getResultList().getFirst();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarPorGenero(String genero) {
+        Query query = this.em.createNamedQuery("Estudiante.buscarPorGenero");
+        query.setParameter("genero", genero);
+        return (List<Estudiante>) query.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarPorGeneroTyped(String genero) {
+        TypedQuery<Estudiante> query = this.em.createNamedQuery("Estudiante.buscarPorGenero", Estudiante.class);
+        query.setParameter("genero", genero);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarPorRangoFechas(LocalDate fechaInicio, LocalDate fechaFin) {
+        TypedQuery<Estudiante> query = this.em.createNamedQuery("Estudiante.buscarPorRangoFecha", Estudiante.class);
+        query.setParameter("inicio", fechaInicio);
+        query.setParameter("fin", fechaFin);
+        return query.getResultList();    }
+
+    @Override
+    public Long contarEstudiantes() {
+        TypedQuery<Long> query = this.em.createNamedQuery("Estudiante.contar", Long.class);
+        return query.getSingleResult();
     }
 
 }
