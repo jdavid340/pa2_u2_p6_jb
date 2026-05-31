@@ -19,9 +19,10 @@ public class Main {
         @Override
         public int run(String... args) {
 
-            profesorSevice.buscarPorDominioCorreo("gmail").forEach(System.out::println);
-            System.out.println("Profesor mejor pagado: "+profesorSevice.obtenerProfesorMejorPagado());
-            System.out.println("El salario promedio es: " +profesorSevice.salarioPromedio());
+            profesorSevice.buscarPorSalarioExacto(1300.00).forEach(System.out::println);
+            profesorSevice.ordenarPorApellidoAsc().forEach(System.out::println);
+            profesorSevice.top3Salarios().forEach(System.out::println);
+
             return 0;
         }
 

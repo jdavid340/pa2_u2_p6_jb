@@ -7,6 +7,7 @@ import ec.edu.uce.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
@@ -54,27 +55,46 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
 
     @Override
     public double totalPagoSalario() {
-        TypedQuery<Double> tq = em.createQuery("SELECT SUM(p.salario) FROM Profesor p",Double.class);
+        TypedQuery<Double> tq = em.createQuery("SELECT SUM(p.salario) FROM Profesor p", Double.class);
         return tq.getSingleResult();
     }
 
     @Override
     public List<Profesor> buscarPorDominioCorreo(String dominio) {
-        TypedQuery<Profesor> query= this.em.createNamedQuery("Profesor.buscarPorDominioCorreo", Profesor.class);
-        query.setParameter("dominio", dominio +"%");
+        TypedQuery<Profesor> query = this.em.createNamedQuery("Profesor.buscarPorDominioCorreo", Profesor.class);
+        query.setParameter("dominio", dominio + "%");
         return query.getResultList();
     }
 
     @Override
     public Profesor obtenerProfesorMejorPagado() {
-        TypedQuery<Profesor> query= this.em.createNamedQuery("Profesor.obtenerProfesorMejorPagado", Profesor.class);
+        TypedQuery<Profesor> query = this.em.createNamedQuery("Profesor.obtenerProfesorMejorPagado", Profesor.class);
         return query.setMaxResults(1).getSingleResult();
     }
 
     @Override
     public Double salarioPromedio() {
-        TypedQuery<Double> query= this.em.createNamedQuery("Profesor.salarioPromedio", Double.class);
+        TypedQuery<Double> query = this.em.createNamedQuery("Profesor.salarioPromedio", Double.class);
         return query.getSingleResult();
+    }
+
+    @Override
+    public List<Profesor> buscarPorSalarioExacto(Double salario) {
+        Query query= this.em.createNativeQuery("SELECT * FROM profesor  p WHERE p.prof_salario= :salario", Profesor.class);
+        query.setParameter("salario", salario);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Profesor> top3Salarios() {
+        return this.em.createNativeQuery("SELECT * FROM profesor p ORDER BY p.prof_salario DESC LIMIT 3", Profesor.class)
+            .getResultList();
+    }
+
+    @Override
+    public List<Profesor> ordenarPorApellidoAsc() {
+        return this.em.createNativeQuery("SELECT * FROM profesor p ORDER BY p.prof_apellido ASC", Profesor.class)
+            .getResultList();
     }
 
 }

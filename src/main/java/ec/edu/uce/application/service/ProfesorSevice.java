@@ -54,4 +54,18 @@ public class ProfesorSevice {
     public Double salarioPromedio() {
         return profesorRepository.salarioPromedio();
     }
+
+    //NativeQuerys
+    public List<Profesor> buscarPorSalarioExacto(Double salario) {
+        return this.profesorRepository.buscarPorSalarioExacto(salario);
+    }
+
+    public List<Profesor> top3Salarios() {
+        return this.profesorRepository.top3Salarios();
+    }
+
+
+    public List<Profesor> ordenarPorApellidoAsc() {
+       return this.profesorRepository.ordenarPorApellidoAsc();
+    }
 }

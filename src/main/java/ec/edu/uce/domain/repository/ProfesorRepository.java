@@ -25,4 +25,11 @@ public interface ProfesorRepository {
     public Profesor obtenerProfesorMejorPagado();
 
     public Double salarioPromedio();
+
+    // NativeQuerys
+    List<Profesor> buscarPorSalarioExacto(Double salario);
+
+    List<Profesor> top3Salarios();
+
+    List<Profesor> ordenarPorApellidoAsc();
 }
