@@ -14,15 +14,14 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ProfesorSevice profesorService;
+        private ProfesorSevice profesorSevice;
 
         @Override
         public int run(String... args) {
 
-            profesorService.buscarPorInicialApellido("M").forEach(System.out::println);
-            profesorService.profesoresConSalarioMayor(1300).forEach(System.out::println);
-            System.out.println("Pago total: "+profesorService.totalPagado());
-
+            profesorSevice.buscarPorDominioCorreo("gmail").forEach(System.out::println);
+            System.out.println("Profesor mejor pagado: "+profesorSevice.obtenerProfesorMejorPagado());
+            System.out.println("El salario promedio es: " +profesorSevice.salarioPromedio());
             return 0;
         }
 

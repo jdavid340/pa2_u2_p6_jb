@@ -40,4 +40,18 @@ public class ProfesorSevice {
     public Double totalPagado() {
         return profesorRepository.totalPagoSalario();
     }
+
+    public List<Profesor> buscarPorDominioCorreo(String dominio) {
+        return profesorRepository.buscarPorDominioCorreo(dominio);
+
+    }
+
+    public Profesor obtenerProfesorMejorPagado() {
+        return profesorRepository.obtenerProfesorMejorPagado();
+
+    }
+
+    public Double salarioPromedio() {
+        return profesorRepository.salarioPromedio();
+    }
 }

@@ -5,11 +5,19 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "profesor")
+@NamedQueries({
+    @NamedQuery(name = "Profesor.buscarPorDominioCorreo", query = "SELECT p FROM Profesor p WHERE p.email LIKE CONCAT('%', :dominio)"),
+    @NamedQuery(name = "Profesor.obtenerProfesorMejorPagado", query = "SELECT p FROM Profesor p ORDER BY p.salario " ),
+    @NamedQuery(name = "Profesor.salarioPromedio", query = "SELECT AVG(p.salario) FROM Profesor p  " )
+
+})
 public class Profesor {
 
     @Id

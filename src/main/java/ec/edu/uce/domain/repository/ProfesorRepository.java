@@ -19,4 +19,10 @@ public interface ProfesorRepository {
     public List<Profesor> buscarPorInicialApellido(String letra);
 
     public double totalPagoSalario();
+
+    public List<Profesor> buscarPorDominioCorreo(String dominio);
+
+    public Profesor obtenerProfesorMejorPagado();
+
+    public Double salarioPromedio();
 }

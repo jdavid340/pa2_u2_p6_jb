@@ -58,4 +58,23 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
         return tq.getSingleResult();
     }
 
+    @Override
+    public List<Profesor> buscarPorDominioCorreo(String dominio) {
+        TypedQuery<Profesor> query= this.em.createNamedQuery("Profesor.buscarPorDominioCorreo", Profesor.class);
+        query.setParameter("dominio", dominio +"%");
+        return query.getResultList();
+    }
+
+    @Override
+    public Profesor obtenerProfesorMejorPagado() {
+        TypedQuery<Profesor> query= this.em.createNamedQuery("Profesor.obtenerProfesorMejorPagado", Profesor.class);
+        return query.setMaxResults(1).getSingleResult();
+    }
+
+    @Override
+    public Double salarioPromedio() {
+        TypedQuery<Double> query= this.em.createNamedQuery("Profesor.salarioPromedio", Double.class);
+        return query.getSingleResult();
+    }
+
 }
