@@ -1,6 +1,7 @@
 package ec.edu.uce.infrastructure.repository;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Estudiante;
@@ -10,6 +11,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -98,6 +103,64 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     public List<Estudiante> seleccionarTodosNative() {
         return this.em.createNativeQuery("SELECT * FROM estudiante", Estudiante.class)
             .getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarTodosCriteria() {
+        //Crear instancia de la clase que va a ha ser la encargada d ela construccion
+        CriteriaBuilder cb=this.em.getCriteriaBuilder();
+        CriteriaQuery<Estudiante> cq= cb.createQuery(Estudiante.class);
+    
+        //Definir entidades del FROM
+        Root<Estudiante> estudiante = cq.from(Estudiante.class);
+        
+        //Definir que tipo SQL voy a trabajar SELECT
+        cq.select(estudiante);
+
+        return this.em.createQuery(cq).getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarPorNombreCriteria(String nombre) {
+        CriteriaBuilder cb= this.em.getCriteriaBuilder();
+        CriteriaQuery<Estudiante> cq= cb.createQuery(Estudiante.class);
+
+        Root<Estudiante> root= cq.from(Estudiante.class);
+
+        //1 que voy a comparar 
+        //2 contra que voy a comparar
+        Predicate predicate1 = cb.equal(root.get("nombre"), nombre);
+        cq.select(root)
+            .where(predicate1);
+        
+        return this.em.createQuery(cq).getResultList();
+
+
+    }
+
+    @Override
+    public List<Estudiante> selecionarPorNombreApellido(String nombre, String apellido) {
+        CriteriaBuilder cb= this.em.getCriteriaBuilder();
+        CriteriaQuery<Estudiante> cq= cb.createQuery(Estudiante.class);
+        Root<Estudiante> root= cq.from(Estudiante.class);
+
+        //List<Predicate> predicates = new ArrayList<>;
+        List<Predicate> condiciones = new ArrayList<>();
+
+        if(nombre!=null){
+            Predicate predicate1 = cb.equal(root.get("nombre"), nombre);
+            condiciones.add(predicate1);
+        }
+
+        if(apellido!=null){
+            Predicate predicate2 = cb.equal(root.get("apellido"), apellido);
+            condiciones.add(predicate2);
+        }
+
+        cq.select(root).where(condiciones);
+
+        return this.em.createQuery(cq).getResultList();
+
     }
 
 }

@@ -1,6 +1,6 @@
 package ec.edu.uce.app;
 
-import ec.edu.uce.application.service.ProfesorSevice;
+import ec.edu.uce.application.service.EstudianteService;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import jakarta.inject.Inject;
@@ -14,15 +14,17 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ProfesorSevice profesorSevice;
+        private EstudianteService estudianteService;
 
         @Override
         public int run(String... args) {
 
-            profesorSevice.buscarPorSalarioExacto(1300.00).forEach(System.out::println);
-            profesorSevice.ordenarPorApellidoAsc().forEach(System.out::println);
-            profesorSevice.top3Salarios().forEach(System.out::println);
 
+            estudianteService.selecionarPorNombreApellido("David",null).forEach(System.out::println);
+            estudianteService.selecionarPorNombreApellido(null,null).forEach(System.out::println);;
+            estudianteService.selecionarPorNombreApellido("Josue","Silva").forEach(System.out::println);;
+            estudianteService.selecionarPorNombreApellido(null,"Silva").forEach(System.out::println);;
+            
             return 0;
         }
 
