@@ -32,4 +32,10 @@ public interface ProfesorRepository {
     List<Profesor> top3Salarios();
 
     List<Profesor> ordenarPorApellidoAsc();
+
+    List<Profesor> buscarPorNombre(String nombre);
+
+    List<Profesor> buscarPorRangoSalario(Double minimo, Double maximo);
+
+    Long contarProfesores();
 }

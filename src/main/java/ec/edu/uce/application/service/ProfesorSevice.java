@@ -9,10 +9,11 @@ import jakarta.inject.Inject;
 
 @ApplicationScoped
 public class ProfesorSevice {
+
     @Inject
     private ProfesorRepository profesorRepository;
 
-    public void guardar(Profesor estudiante){
+    public void guardar(Profesor estudiante) {
         this.profesorRepository.crear(estudiante);
     }
 
@@ -27,12 +28,11 @@ public class ProfesorSevice {
     public void eliminar(Integer id) {
         this.profesorRepository.eliminar(id);
     }
-    
+
     public List<Profesor> profesoresConSalarioMayor(double valor) {
         return profesorRepository.profesoresConSalarioMayor(valor);
     }
 
-    
     public List<Profesor> buscarPorInicialApellido(String letra) {
         return profesorRepository.buscarPorInicialApellido(letra);
     }
@@ -64,8 +64,20 @@ public class ProfesorSevice {
         return this.profesorRepository.top3Salarios();
     }
 
-
     public List<Profesor> ordenarPorApellidoAsc() {
-       return this.profesorRepository.ordenarPorApellidoAsc();
+        return this.profesorRepository.ordenarPorApellidoAsc();
     }
+
+    public List<Profesor> buscarPorNombre(String nombre) {
+        return this.profesorRepository.buscarPorNombre(nombre);
+    }
+
+    public List<Profesor> buscarPorRangoSalario(Double minimo, Double maximo) {
+        return this.profesorRepository.buscarPorRangoSalario(minimo, maximo);
+    }
+
+    public Long contarProfesores() {
+        return this.profesorRepository.contarProfesores();
+    }
+
 }
