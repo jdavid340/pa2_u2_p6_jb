@@ -1,12 +1,14 @@
 package ec.edu.uce.app;
 
-import ec.edu.uce.application.service.EstudianteService;
+import java.time.LocalDateTime;
+
+import ec.edu.uce.application.service.CiudadanoService;
+import ec.edu.uce.domain.model.Ciudadano;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import jakarta.inject.Inject;
 
 public class Main {
-
     public static void main(String[] args) throws Exception {
         Quarkus.run(App.class, args);
     }
@@ -14,17 +16,18 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
+        private CiudadanoService cs;
 
         @Override
         public int run(String... args) {
 
+            Ciudadano c1=new Ciudadano();
 
-            estudianteService.selecionarPorNombreApellido("David",null).forEach(System.out::println);
-            estudianteService.selecionarPorNombreApellido(null,null).forEach(System.out::println);;
-            estudianteService.selecionarPorNombreApellido("Josue","Silva").forEach(System.out::println);;
-            estudianteService.selecionarPorNombreApellido(null,"Silva").forEach(System.out::println);;
-            
+            c1.setNombre("Juan");
+            c1.setFechaNacimiento(LocalDateTime.now());
+
+            cs.crearCiudadano(c1);
+
             return 0;
         }
 
