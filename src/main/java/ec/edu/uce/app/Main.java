@@ -33,10 +33,10 @@ public class Main {
             persona.setFechaNacimiento(LocalDate.of(2000, 5, 10));
             persona.setDireccion("Quito");
 
-            this.ps.crearPersona(persona);
+            //this.ps.crearPersona(persona);
 
             ActaNacimiento acta = new ActaNacimiento();
-            acta.setNumero("ACT-001");
+            acta.setNumero("ACT-003");
             acta.setFechaEmision(LocalDate.now());
             acta.setPersona(persona);
 
