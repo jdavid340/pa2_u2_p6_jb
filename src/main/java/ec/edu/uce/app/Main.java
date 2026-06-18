@@ -1,11 +1,13 @@
 package ec.edu.uce.app;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import ec.edu.uce.application.service.CiudadanoService;
+import ec.edu.uce.application.service.ClienteService;
 import ec.edu.uce.application.service.EmpleadoService;
-import ec.edu.uce.domain.model.Ciudadano;
-import ec.edu.uce.domain.model.Empleado;
+import ec.edu.uce.domain.model.Cliente;
+import ec.edu.uce.domain.model.Pedido;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import jakarta.inject.Inject;
@@ -18,7 +20,7 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private CiudadanoService cs;
+        private ClienteService cs;
 
         @Inject
         private EmpleadoService es;
@@ -26,24 +28,28 @@ public class Main {
         @Override
         public int run(String... args) {
 
-            Ciudadano c1 = new Ciudadano();
+            Cliente cliente = new Cliente();
+            cliente.setCedula("1712345678");
+            cliente.setNombre("Juan Pérez");
 
-            c1.setNombre("SEBAS");
-            c1.setFechaNacimiento(LocalDateTime.now());
+            Pedido pedido1 = new Pedido();
+            pedido1.setTotal(100.0);
+            pedido1.setFecha(LocalDate.now());
 
-          //  cs.crearCiudadano(c1);
+            Pedido pedido2 = new Pedido();
+            pedido2.setTotal(200.0);
+            pedido2.setFecha(LocalDate.now());
 
-            System.out.println("ID: " + c1.getId());
+            pedido1.setCliente(cliente);
+            pedido2.setCliente(cliente);
 
-            c1.setNombre("Pepito");
+            List<Pedido> pedidos=new ArrayList<>();
+            pedidos.add(pedido1);
+            pedidos.add(pedido2);
 
-            Empleado e1 = new Empleado();
-            e1.setCiudadano(c1);
-            e1.setFechaIngreso(LocalDateTime.now());
-            e1.setSalario(null);
+            cliente.setPedidos(pedidos);
 
-            es.crearEmpleado(e1);
-
+            cs.crearCliente(cliente);
             return 0;
         }
 
