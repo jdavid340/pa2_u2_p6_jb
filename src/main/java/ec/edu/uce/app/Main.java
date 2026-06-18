@@ -1,11 +1,10 @@
 package ec.edu.uce.app;
 
-import java.time.LocalDate;
+import java.util.List;
 
-import ec.edu.uce.application.service.ActaNacimientoService;
-import ec.edu.uce.application.service.PersonaService;
-import ec.edu.uce.domain.model.ActaNacimiento;
-import ec.edu.uce.domain.model.Persona;
+import ec.edu.uce.application.service.PaisService;
+import ec.edu.uce.domain.model.Ciudad;
+import ec.edu.uce.domain.model.Pais;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import jakarta.inject.Inject;
@@ -19,28 +18,30 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private PersonaService ps;
-
-        @Inject
-        private ActaNacimientoService ans;
+        private PaisService ps;
 
         @Override
         public int run(String... args) {
 
-            Persona persona = new Persona();
-            persona.setNombre("Juan");
-            persona.setApellido("Pérez");
-            persona.setFechaNacimiento(LocalDate.of(2000, 5, 10));
-            persona.setDireccion("Quito");
+            Pais ecuador = new Pais();
+            ecuador.setNombre("Ecuador");
+            ecuador.setContinente("América");
+            ecuador.setIdiomaOficial("Español");
 
-            //this.ps.crearPersona(persona);
+            Ciudad quito = new Ciudad();
+            quito.setNombre("Quito");
+            quito.setCodigoPostal("170150");
+            quito.setPais(ecuador);
 
-            ActaNacimiento acta = new ActaNacimiento();
-            acta.setNumero("ACT-003");
-            acta.setFechaEmision(LocalDate.now());
-            acta.setPersona(persona);
+            Ciudad guayaquil = new Ciudad();
+            guayaquil.setNombre("Guayaquil");
+            guayaquil.setCodigoPostal("090150");
+            guayaquil.setPais(ecuador);
 
-            this.ans.crearActa(acta);
+            ecuador.setCiudades(List.of(quito, guayaquil));
+
+            this.ps.crearPais(ecuador);
+            
             return 0;
         }
 
