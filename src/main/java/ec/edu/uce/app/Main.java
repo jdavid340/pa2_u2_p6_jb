@@ -1,13 +1,11 @@
 package ec.edu.uce.app;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import ec.edu.uce.application.service.ClienteService;
-import ec.edu.uce.application.service.EmpleadoService;
-import ec.edu.uce.domain.model.Cliente;
-import ec.edu.uce.domain.model.Pedido;
+import ec.edu.uce.application.service.AlumnoService;
+import ec.edu.uce.domain.model.Alumno;
+import ec.edu.uce.domain.model.Materia;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import jakarta.inject.Inject;
@@ -20,36 +18,27 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ClienteService cs;
-
-        @Inject
-        private EmpleadoService es;
+        private AlumnoService as;
 
         @Override
         public int run(String... args) {
 
-            Cliente cliente = new Cliente();
-            cliente.setCedula("1712345678");
-            cliente.setNombre("Juan Pérez");
+            Materia m1 = new Materia();
+            m1.setNombre("Matemáticas");
+            m1.setNumCreditos(5);
 
-            Pedido pedido1 = new Pedido();
-            pedido1.setTotal(100.0);
-            pedido1.setFecha(LocalDate.now());
+            Materia m2 = new Materia();
+            m2.setNombre("Física");
+            m2.setNumCreditos(4);
 
-            Pedido pedido2 = new Pedido();
-            pedido2.setTotal(200.0);
-            pedido2.setFecha(LocalDate.now());
+            Alumno a1 = new Alumno();
+            a1.setNombre("Erick Pazmiño");
 
-            pedido1.setCliente(cliente);
-            pedido2.setCliente(cliente);
+            List<Materia> materias=new ArrayList<>();
+            a1.setMaterias(materias);
 
-            List<Pedido> pedidos=new ArrayList<>();
-            pedidos.add(pedido1);
-            pedidos.add(pedido2);
+            this.as.crearAlumno(a1);
 
-            cliente.setPedidos(pedidos);
-
-            cs.crearCliente(cliente);
             return 0;
         }
 
