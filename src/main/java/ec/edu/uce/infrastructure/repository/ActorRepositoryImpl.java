@@ -1,7 +1,7 @@
 package ec.edu.uce.infrastructure.repository;
 
-import ec.edu.uce.domain.model.Pais;
-import ec.edu.uce.domain.repository.PaisRepository;
+import ec.edu.uce.domain.model.Actor;
+import ec.edu.uce.domain.repository.ActorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -9,13 +9,13 @@ import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 @Transactional
-public class PaisRepositoryImpl implements PaisRepository {
+public class ActorRepositoryImpl implements ActorRepository {
 
     @Inject
     private EntityManager em;
 
     @Override
-    public void crearPais(Pais pais) {
+    public void crearActor(Actor pais) {
         this.em.persist(pais);
     }
 
