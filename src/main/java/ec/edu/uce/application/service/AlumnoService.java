@@ -14,4 +14,8 @@ public class AlumnoService {
     public void crearAlumno(Alumno alumno){
         this.ar.crearAlumno(alumno);
     }
+
+    public Alumno buscarAlumnoId(Integer id){
+        return this.ar.buscarPorId(id);
+    }
 }

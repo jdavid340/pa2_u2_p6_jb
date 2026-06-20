@@ -19,4 +19,9 @@ public class AlumnoRepositoryImpl implements AlumnoRepository {
         this.em.persist(alumno);
     }
 
+    @Override
+    public Alumno buscarPorId(Integer id) {
+        return this.em.find(Alumno.class, id);
+    }
+
 }

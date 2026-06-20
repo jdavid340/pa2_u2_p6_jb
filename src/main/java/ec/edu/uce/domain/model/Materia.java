@@ -2,8 +2,10 @@ package ec.edu.uce.domain.model;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -27,7 +29,7 @@ public class Materia {
     @Column(name = "mate_numero_creditos")
     private Integer numCreditos;
 
-    @ManyToMany(mappedBy = "materias")
+    @ManyToMany(mappedBy = "materias",cascade=CascadeType.ALL,fetch=FetchType.EAGER)
     private List<Alumno> alumnos;
 
     public Integer getId() {
@@ -62,4 +64,19 @@ public class Materia {
         this.alumnos = alumnos;
     }
 
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Materia{");
+        sb.append("id=").append(id);
+        sb.append(", nombre=").append(nombre);
+        sb.append(", numCreditos=").append(numCreditos);
+        sb.append('}');
+        return sb.toString();
+    }
+
+    
+
+    
+    
 }
