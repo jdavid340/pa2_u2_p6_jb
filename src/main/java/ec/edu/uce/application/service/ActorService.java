@@ -9,9 +9,13 @@ import jakarta.inject.Inject;
 public class ActorService {
 
     @Inject
-    private ActorRepository pr;
+    private ActorRepository ar;
 
     public void crearActor(Actor actor){
-        this.pr.crearActor(actor);
+        this.ar.crearActor(actor);
+    }
+
+    public Actor buscarActor(Integer id){
+        return this.ar.buscarActor(id);
     }
 }

@@ -6,6 +6,7 @@ import java.util.List;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -34,7 +35,7 @@ public class Actor {
     @Column(name = "act_fecha_nacimiento")
     private LocalDate fechaNacimiento;
 
-    @ManyToMany(cascade=CascadeType.PERSIST)
+    @ManyToMany(cascade=CascadeType.ALL, fetch=FetchType.EAGER)
     @JoinTable(
         name="actor_pelicula",
         joinColumns=@JoinColumn(name="acpe_id_actor"),
@@ -81,6 +82,19 @@ public class Actor {
     public void setPeliculas(List<Pelicula> peliculas) {
         this.peliculas = peliculas;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Actor{");
+        sb.append("id=").append(id);
+        sb.append(", nombre=").append(nombre);
+        sb.append(", nacionalidad=").append(nacionalidad);
+        sb.append(", fechaNacimiento=").append(fechaNacimiento);
+        sb.append('}');
+        return sb.toString();
+    }
+
 
 
 }

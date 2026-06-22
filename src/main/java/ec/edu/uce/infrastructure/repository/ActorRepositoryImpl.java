@@ -19,4 +19,9 @@ public class ActorRepositoryImpl implements ActorRepository {
         this.em.persist(pais);
     }
 
+    @Override
+    public Actor buscarActor(Integer id) {
+        return this.em.find(Actor.class, id);
+    }
+
 }

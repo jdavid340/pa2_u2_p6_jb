@@ -3,8 +3,10 @@ package ec.edu.uce.domain.model;
 import java.time.LocalDate;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -34,7 +36,7 @@ public class Pelicula {
     @Column(name = "pel_duracion_minutos")
     private Integer duracionMinutos;
 
-    @ManyToMany(mappedBy="peliculas")
+    @ManyToMany(mappedBy="peliculas", cascade=CascadeType.ALL, fetch=FetchType.EAGER)
     private List<Actor> actores;
     
     public Long getId() {
@@ -83,6 +85,19 @@ public class Pelicula {
 
     public void setActores(List<Actor> actores) {
         this.actores = actores;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Pelicula{");
+        sb.append("id=").append(id);
+        sb.append(", titulo=").append(titulo);
+        sb.append(", genero=").append(genero);
+        sb.append(", fechaEstreno=").append(fechaEstreno);
+        sb.append(", duracionMinutos=").append(duracionMinutos);
+        sb.append('}');
+        return sb.toString();
     }
 
     
