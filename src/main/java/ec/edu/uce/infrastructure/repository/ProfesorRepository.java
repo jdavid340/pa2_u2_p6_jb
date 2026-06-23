@@ -1,4 +1,4 @@
-package ec.edu.uce.domain.repository;
+package ec.edu.uce.infrastructure.repository;
 
 import java.util.List;
 

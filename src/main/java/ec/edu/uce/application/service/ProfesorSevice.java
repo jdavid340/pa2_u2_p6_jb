@@ -3,7 +3,7 @@ package ec.edu.uce.application.service;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Profesor;
-import ec.edu.uce.domain.repository.ProfesorRepository;
+import ec.edu.uce.infrastructure.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
