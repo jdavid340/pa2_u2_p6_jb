@@ -16,7 +16,7 @@ public class TransferenciaRepositoryImpl implements TransferenciaRepository {
 
     @Override
     public void insertar(Transferencia transferencia) {
-         this.em.persist(transferencia);
+        this.em.persist(transferencia);
     }
 
 }

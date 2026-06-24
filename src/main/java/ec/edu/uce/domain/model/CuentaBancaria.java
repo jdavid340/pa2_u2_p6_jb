@@ -59,8 +59,6 @@ public class CuentaBancaria {
         this.saldo = saldo;
     }
 
-    
-
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

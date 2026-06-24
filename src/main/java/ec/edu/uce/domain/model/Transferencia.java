@@ -15,7 +15,7 @@ import jakarta.persistence.Table;
 
 @Table(name = "transferencia")
 @Entity
-public class Transferencia {
+public class Transferencia {    
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_transferencia_generador")
@@ -36,7 +36,6 @@ public class Transferencia {
     @ManyToOne()
     @JoinColumn(name = "tra_id_cuenta_destino")
     private CuentaBancaria cuentaDestino;
-
 
     public Integer getId() {
         return id;
@@ -78,5 +77,4 @@ public class Transferencia {
         this.cuentaDestino = cuentaDestino;
     }
 
-    
 }
